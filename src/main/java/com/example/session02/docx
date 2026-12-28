@@ -1,0 +1,68 @@
+# THIẾT KẾ KIẾN TRÚC RESTful VÀ QUY TẮC ĐẶT TÊN
+
+## 1. LỰA CHỌN REST THAY VÌ SOAP
+
+Đối với ứng dụng Quản lý nhân sự (Employee Management), việc lựa chọn kiến trúc REST thay vì SOAP
+vì REST có tính linh hoạt, đơn giản và dễ triển khai hơn.REST sử dụng giao thức HTTP và hỗ trợ
+định dạng JSON, giúp dữ liệu truyền tải giữa Client và Server nhẹ, dễ đọc và dễ xử lý.
+So với SOAP thường sử dụng định dạng XML và có cấu trúc trao đổi dữ liệu chặt chẽ hơn,
+REST có ít dữ liệu phụ trợ hơn trong nhiều trường hợp, giúp tiết kiệm băng thông và cải thiện hiệu năng.
+
+## 2. THIẾT KẾ API RESTful
+
+### * Quy tắc đặt tên Endpoint
+- Sử dụng danh từ để đặt tên Endpoint, không sử dụng động từ.
+- Sử dụng danh từ số nhiều để đại diện cho tài nguyên.
+- Sử dụng HTTP Method để xác định hành động cần thực hiện.
+- Sử dụng ID để xác định một nhân viên cụ thể.
+
+### * Bảng thiết kế API
+
+| STT | Chức năng | HTTP Method | Endpoint |
+|---|---|---|---|
+| 1 | Lấy danh sách tất cả nhân viên | GET | /api/employees |
+| 2 | Lấy thông tin một nhân viên theo ID | GET | /api/employees/{id} |
+| 3 | Tạo mới một nhân viên | POST | /api/employees |
+| 4 | Cập nhật thông tin nhân viên | PUT | /api/employees/{id} |
+| 5 | Xóa một nhân viên | DELETE | /api/employees/{id} |
+
+### 3. Giải thích các Endpoint
+
+**1. Lấy danh sách tất cả nhân viên**
+
+- HTTP Method: GET
+- Endpoint: /api/employees
+- Chức năng: Trả về danh sách tất cả nhân viên trong hệ thống.
+
+**2. Lấy thông tin một nhân viên theo ID**
+
+- HTTP Method: GET
+- Endpoint: /api/employees/{id}
+- Chức năng: Trả về thông tin chi tiết của nhân viên có ID tương ứng.
+
+**3. Tạo mới một nhân viên**
+
+- HTTP Method: POST
+- Endpoint: /api/employees
+- Chức năng: Thêm một nhân viên mới vào hệ thống.
+- Dữ liệu gửi lên được truyền trong Request Body dưới định dạng JSON.
+
+Ví dụ:
+{
+    "fullName": "Nguyen Van A",
+    "email": "a@gmail.com",
+    "department": "IT"
+}
+
+**4. Cập nhật thông tin nhân viên**
+
+- HTTP Method: PUT
+- Endpoint: /api/employees/{id}
+- Chức năng: Cập nhật toàn bộ thông tin của nhân viên có ID tương ứng.
+- Thông tin cập nhật được truyền trong Request Body dưới định dạng JSON.
+
+**5. Xóa một nhân viên**
+
+- HTTP Method: DELETE
+- Endpoint: /api/employees/{id}
+- Chức năng: Xóa nhân viên có ID tương ứng khỏi hệ thống.
